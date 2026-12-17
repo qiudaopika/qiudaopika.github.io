@@ -54,14 +54,7 @@
   </svg>
   <header>
     <div class="wrap bar">
-      <a href="#top" class="signature" aria-label="Jiayang Zou, back to top">
-        <svg viewBox="0 0 62 32" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
-          <path stroke="currentColor" d="M2 27C14 27 13 5 23 5s9 22 22 22"/>
-          <path stroke="#ef9050" d="M15 27c15 0 15-15 25-15s9 15 20 15"/>
-          <circle r="3" cx="48" cy="5" fill="#ef9050"/>
-        </svg>
-        Jiayang Zou
-      </a>
+      <a href="#top" class="signature" aria-label="Jiayang Zou, back to top">Jiayang Zou</a>
       <nav id="sections" aria-label="Main">
         <a href="#bio" aria-current="location">About</a>
         <a href="#news">News</a>
@@ -87,9 +80,9 @@
         <img class="pika" src="images/pika.webp" width="400" height="393" alt="Pika, my illustrated avatar">
       </div>
       <div class="intro">
-        <p>I’m a PhD student in Electrical Engineering at <a href="https://ee.stanford.edu/">Stanford University</a>, where I work with <a href="https://web.stanford.edu/~aozgur/">Ayfer&nbsp;Özgür</a>.</p>
-        <p>My research connects <strong>information theory</strong> and <strong>optimal transport</strong>. I study how accurately we can reconstruct a signal at a given bit rate while preserving its distribution. I also study how information evolves along diffusion processes.</p>
-        <p>I earned my bachelor’s and master’s degrees at <a href="https://en.sjtu.edu.cn/">Shanghai Jiao Tong University</a>, where I was advised by <a href="https://icne.sjtu.edu.cn/info/1028/1047.htm">Jia&nbsp;Wang</a>.</p>
+        <p>I’m a PhD student in Electrical Engineering at <a href="https://ee.stanford.edu/">Stanford University</a>, where I work with <a href="https://web.stanford.edu/~aozgur/">Ayfer&nbsp;Özgür</a>. I earned my bachelor’s and master’s degrees at <a href="https://en.sjtu.edu.cn/">Shanghai Jiao Tong University</a>, where I was advised by <a href="https://icne.sjtu.edu.cn/info/1028/1047.htm">Jia&nbsp;Wang</a>.</p>
+        <p>My research connects <strong>information theory</strong> and <strong>optimal transport</strong>. In <a href="#rate-distortion">rate&#8209;distortion theory</a>, I study when optimal reconstruction distributions exist on noncompact alphabets. My recent work explores Gaussian extremality in information-constrained optimal transport and the role of common randomness in rate-distortion-perception theory.</p>
+        <p>My work on <a href="#channels">channel capacity</a> examines when the optimal input distribution gains a new support point as the peak constraint increases. I also study entropy and Fisher information along the heat flow. In <a href="#generative-models">diffusion models</a>, I use information theory to determine when to apply classifier-free guidance.</p>
       </div>
       <div class="contact" role="group" aria-label="Contact and profiles">
         <a href="mailto:jyangzou@stanford.edu"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>jyangzou@stanford.edu</a>
@@ -103,10 +96,28 @@
     <section id="news" aria-labelledby="news-title">
       <h2 id="news-title">Recent news</h2>
       <ul class="news-list">
-        <li><time datetime="2026-12">Dec 2026</time><span>Ali Hussein, Jun Chen, and I posted a <a href="https://arxiv.org/abs/2612.16018">preprint on spherical sources</a> with limited common randomness.</span></li>
-        <li><time datetime="2026-11">Nov 2026</time><span>Our paper on <a href="https://arxiv.org/abs/2601.07246">rate-distortion theory on noncompact alphabets</a> was presented at <strong>IEEE ITW 2026</strong>.</span></li>
-        <li><time datetime="2026-10">Oct 2026</time><span>We posted a <a href="https://arxiv.org/abs/2610.25041">preprint on Gaussian extremality</a> in information-constrained optimal transport.</span></li>
-        <li><time datetime="2026-09">Sep 2026</time><span>I started my PhD in Electrical Engineering at <a href="https://ee.stanford.edu/">Stanford</a>.</span></li>
+        <li>
+          <time datetime="2026-12">Dec 2026</time>
+          <div>With AI assistance, we characterized all support transitions of the capacity-achieving input for the peak-constrained scalar <a href="https://arxiv.org/abs/2612.08808">AWGN channel</a> and the first transition for the <a href="https://arxiv.org/abs/2612.15358">Poisson channel</a> at any fixed dark current.
+            <small class="verification">(The AWGN transitions have been verified in <a href="https://github.com/Luyao-Fan/channel-capacity-lean" title="Repository access required">Lean<svg class="icon" viewBox="0 0 24 24" aria-label="Repository access required" role="img"><rect x="4.5" y="10.5" width="15" height="11" rx="2"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3"/></svg></a>. The Poisson formalization is in progress.)</small>
+          </div>
+        </li>
+        <li>
+          <time datetime="2026-11">Nov 2026</time>
+          <div>I presented our work on <a href="https://arxiv.org/abs/2601.07246">rate-distortion theory on noncompact alphabets</a> at <strong>IEEE ITW 2026</strong>. <a class="slides" href="work/slides/itw-2026.pdf">Slides</a></div>
+        </li>
+        <li>
+          <time datetime="2026-09">Sep 2026</time>
+          <div>I started my PhD in Electrical Engineering at <a href="https://ee.stanford.edu/">Stanford</a> with <a href="https://web.stanford.edu/~aozgur/">Ayfer&nbsp;Özgür</a>.</div>
+        </li>
+        <li>
+          <time datetime="2026-05">May 2026</time>
+          <div>Using a hexagonal counterexample found by GPT-5.5 Pro, we <a href="https://arxiv.org/abs/2605.18081">disproved the Cheng–Geng conjecture</a> on the log-convexity of Fisher information along the heat flow in every dimension <i>d</i>&nbsp;≥&nbsp;2. <a class="slides" href="work/slides/hexagonal-2026.pdf">Slides</a></div>
+        </li>
+        <li>
+          <time datetime="2026-02">Feb 2026</time>
+          <div>I received an offer of admission to Stanford’s PhD program in Electrical Engineering.</div>
+        </li>
       </ul>
     </section>
 
@@ -115,8 +126,8 @@
         <h2 id="papers-title">Publications</h2>
         <div class="tools" hidden>
           <div role="group" aria-label="Publication list" class="modes">
-            <button type="button" data-view="selected" aria-pressed="true">Selected</button>
-            <button type="button" data-view="all" aria-pressed="false">All papers</button>
+            <button type="button" data-view="all" aria-pressed="true">All papers</button>
+            <button type="button" data-view="selected" aria-pressed="false">Selected</button>
           </div>
           <button class="icon-button" type="button" id="search-toggle" aria-label="Search all papers" aria-expanded="false" aria-controls="search-row">
             <svg class="icon" aria-hidden="true"><use href="#search"/></svg>
@@ -124,207 +135,214 @@
         </div>
       </div>
       <div id="search-row" hidden>
-        <input id="query" type="search" placeholder="Search by title, author, venue, or year" aria-label="Search by title, author, venue, or year">
+        <input id="query" type="search" placeholder="Search by topic, title, author, venue, or year" aria-label="Search by topic, title, author, venue, or year">
         <span id="result-count" role="status"></span>
       </div>
       <p id="no-results" hidden>No papers match your search. <button type="button" class="link">Clear search</button></p>
       <div id="papers">
-
-        <article id="sphere" class="selected">
-          <img loading="lazy" width="160" height="100" src="images/research/sphere.svg" alt="">
-          <div>
-            <h3><a href="https://arxiv.org/abs/2612.16018">The Distortion-Rate-Perception Function of Spherical Sources with Limited Common Randomness</a></h3>
-            <p class="authors"><strong>Jiayang Zou</strong>, Ali Hussein, Jun Chen</p>
-            <div class="resources">
-              <span class="venue">Preprint <time>2026</time></span>
-              <a href="https://arxiv.org/abs/2612.16018">arXiv</a>
-              <a href="https://arxiv.org/pdf/2612.16018">PDF</a>
+        <div class="topic" id="rate-distortion">
+          <h3>Rate-Distortion Theory</h3>
+          <article id="sphere" data-keywords="RDP" class="selected">
+            <span class="venue">Preprint <time>2026</time></span>
+            <div>
+              <h4><a href="https://arxiv.org/abs/2612.16018">The Distortion-Rate-Perception Function of Spherical Sources with Limited Common Randomness</a></h4>
+              <p class="authors"><strong>Jiayang Zou</strong>, Ali Hussein, Jun Chen</p>
+              <div class="resources">
+                <a href="https://arxiv.org/abs/2612.16018">arXiv</a>
+                <a href="https://arxiv.org/pdf/2612.16018">PDF</a>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <article id="poisson">
-          <div>
-            <h3><a href="https://arxiv.org/abs/2612.15358">Capacity, Optimal Inputs, and Support Transitions for the Peak-Constrained Discrete-Time Poisson Channel</a></h3>
-            <p class="authors">Luyao Fan, <strong>Jiayang Zou</strong>, Jiayang Gao, Jun Chen, Jia Wang</p>
-            <div class="resources">
-              <span class="venue">Preprint <time>2026</time></span>
-              <a href="https://arxiv.org/abs/2612.15358">arXiv</a>
-              <a href="https://arxiv.org/pdf/2612.15358">PDF</a>
+          <article id="self-coupling" data-keywords="RDP" class="selected">
+            <span class="venue">Preprint <time>2026</time></span>
+            <div>
+              <h4><a href="https://arxiv.org/abs/2610.25041">A Self-Coupling Gaussian Extremal Inequality for Information-Constrained Optimal Transport with Applications to Rate-Distortion-Perception</a></h4>
+              <p class="authors"><strong>Jiayang Zou</strong>, Jun Chen, Ayfer Özgür, Jia Wang</p>
+              <div class="resources">
+                <a href="https://arxiv.org/abs/2610.25041">arXiv</a>
+                <a href="https://arxiv.org/pdf/2610.25041">PDF</a>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <article id="sibson">
-          <div>
-            <h3><a href="https://arxiv.org/abs/2612.13487">Universality of Support Transitions and Counting Laws for Sibson Mutual Information over the Peak-Constrained Scalar Gaussian Channel</a></h3>
-            <p class="authors">Luyao Fan, <strong>Jiayang Zou</strong>, Jiayang Gao, Jia Wang</p>
-            <div class="resources">
-              <span class="venue">Preprint <time>2026</time></span>
-              <a href="https://arxiv.org/abs/2612.13487">arXiv</a>
-              <a href="https://arxiv.org/pdf/2612.13487">PDF</a>
+          <article id="noncompact" data-venue="IEEE Information Theory Workshop">
+            <span class="venue">IEEE ITW <time>2026</time></span>
+            <div>
+              <h4><a href="https://arxiv.org/abs/2601.07246">Rate-distortion Theory with Lower Semi-continuous Distortion on Noncompact Alphabets</a></h4>
+              <p class="authors"><strong>Jiayang Zou</strong>, Luyao Fan, Jiayang Gao, Jia Wang</p>
+              <div class="resources">
+                <a href="https://arxiv.org/abs/2601.07246">arXiv</a>
+                <a href="https://arxiv.org/pdf/2601.07246">PDF</a>
+                <a class="slides" href="work/slides/itw-2026.pdf">Slides</a>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <article id="gaussian-channel" class="selected">
-          <img loading="lazy" width="160" height="100" src="images/research/gaussian.svg" alt="">
-          <div>
-            <h3><a href="https://arxiv.org/abs/2612.08808">Support Transitions and the High-Amplitude Counting Law for the Peak-Constrained Scalar Gaussian Channel</a></h3>
-            <p class="authors">Luyao Fan, <strong>Jiayang Zou</strong>, Jiayang Gao, Jia Wang</p>
-            <div class="resources">
-              <span class="venue">Preprint <time>2026</time></span>
-              <a href="https://arxiv.org/abs/2612.08808">arXiv</a>
-              <a href="https://arxiv.org/pdf/2612.08808">PDF</a>
+          <article id="weak-transport">
+            <span class="venue">Preprint <time>2025</time></span>
+            <div>
+              <h4><a href="https://arxiv.org/abs/2501.09362">A Revisit to Rate-distortion Theory via Optimal Weak Transport</a></h4>
+              <p class="authors"><strong>Jiayang Zou</strong>, Luyao Fan, Jiayang Gao, Jia Wang</p>
+              <div class="resources">
+                <a href="https://arxiv.org/abs/2501.09362">arXiv</a>
+                <a href="https://arxiv.org/pdf/2501.09362">PDF</a>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
+        </div>
 
-        <article id="bottleneck" class="selected" data-venue="Advances in Neural Information Processing Systems">
-          <img loading="lazy" width="160" height="100" src="images/research/guidance.svg" alt="">
-          <div>
-            <h3><a href="https://neurips.cc/virtual/2026/poster/148587">Opening the Black Box of Classifier-Free Guidance via Information Bottleneck</a></h3>
-            <p class="authors">Jiayang Gao<sup title="Equal contribution">*</sup>, Tianyi Zheng<sup title="Equal contribution">*</sup>, <strong>Jiayang Zou</strong>, Fengxiang Yang, Luyao Fan, Lv Tang, Bo Li, Jia Wang</p>
-            <div class="resources">
-              <span class="venue">NeurIPS <time>2026</time></span>
-              <a href="https://neurips.cc/virtual/2026/poster/148587">Conference</a>
-              <a href="https://arxiv.org/abs/2610.13369">arXiv</a>
-              <a href="https://arxiv.org/pdf/2610.13369">PDF</a>
+        <div class="topic" id="generative-models">
+          <h3>Applications to Generative Models</h3>
+          <article id="bottleneck" data-keywords="CFG diffusion" class="selected" data-venue="Advances in Neural Information Processing Systems">
+            <span class="venue">NeurIPS <time>2026</time></span>
+            <div>
+              <h4><a href="https://neurips.cc/virtual/2026/poster/148587">Opening the Black Box of Classifier-Free Guidance via Information Bottleneck</a></h4>
+              <p class="authors">Jiayang Gao<sup title="Equal contribution">*</sup>, Tianyi Zheng<sup title="Equal contribution">*</sup>, <strong>Jiayang Zou</strong>, Fengxiang Yang, Luyao Fan, Lv Tang, Bo Li, Jia Wang</p>
+              <div class="resources">
+                <a href="https://neurips.cc/virtual/2026/poster/148587">Conference</a>
+                <a href="https://arxiv.org/abs/2610.13369">arXiv</a>
+                <a href="https://arxiv.org/pdf/2610.13369">PDF</a>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <article id="noncompact" data-venue="IEEE Information Theory Workshop">
-          <div>
-            <h3><a href="https://arxiv.org/abs/2601.07246">Rate-distortion Theory with Lower Semi-continuous Distortion on Noncompact Alphabets</a></h3>
-            <p class="authors"><strong>Jiayang Zou</strong>, Luyao Fan, Jiayang Gao, Jia Wang</p>
-            <div class="resources">
-              <span class="venue">IEEE ITW <time>2026</time></span>
-              <a href="https://arxiv.org/abs/2601.07246">arXiv</a>
-              <a href="https://arxiv.org/pdf/2601.07246">PDF</a>
+          <article id="c2fg" data-keywords="CFG diffusion" data-venue="Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition" data-pages="34398--34407">
+            <span class="venue">CVPR <time>2026</time> <em>Highlight</em></span>
+            <div>
+              <h4><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Gao_C2FG_Control_Classifier-Free_Guidance_via_Score_Discrepancy_Analysis_CVPR_2026_paper.html">C²FG: Control Classifier-Free Guidance via Score Discrepancy Analysis</a></h4>
+              <p class="authors">Jiayang Gao<sup title="Equal contribution">*</sup>, Tianyi Zheng<sup title="Equal contribution">*</sup>, <strong>Jiayang Zou</strong>, Fengxiang Yang, Shice Liu, Luyao Fan, Zheyu Zhang, Hao Zhang, Jinwei Chen, Peng-Tao Jiang, Bo Li, Jia Wang</p>
+              <div class="resources">
+                <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Gao_C2FG_Control_Classifier-Free_Guidance_via_Score_Discrepancy_Analysis_CVPR_2026_paper.html">Proceedings</a>
+                <a href="https://arxiv.org/abs/2603.08155">arXiv</a>
+                <a href="https://arxiv.org/pdf/2603.08155">PDF</a>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <article id="self-coupling" class="selected">
-          <img loading="lazy" width="160" height="100" src="images/research/coupling.svg" alt="">
-          <div>
-            <h3><a href="https://arxiv.org/abs/2610.25041">A Self-Coupling Gaussian Extremal Inequality for Information-Constrained Optimal Transport with Applications to Rate-Distortion-Perception</a></h3>
-            <p class="authors"><strong>Jiayang Zou</strong>, Jun Chen, Ayfer Özgür, Jia Wang</p>
-            <div class="resources">
-              <span class="venue">Preprint <time>2026</time></span>
-              <a href="https://arxiv.org/abs/2610.25041">arXiv</a>
-              <a href="https://arxiv.org/pdf/2610.25041">PDF</a>
+          <article id="beta-tuned" data-venue="IEEE Transactions on Pattern Analysis and Machine Intelligence" data-pages="359--373" data-volume="48" data-number="1">
+            <span class="venue">IEEE TPAMI <time>2026</time></span>
+            <div>
+              <h4><a href="https://doi.org/10.1109/TPAMI.2025.3604039">Bidirectional Beta-Tuned Diffusion Model</a></h4>
+              <p class="authors">Tianyi Zheng, <strong>Jiayang Zou</strong>, Peng-Tao Jiang, Hao Zhang, Jinwei Chen, Jia Wang, Bo Li</p>
+              <div class="resources">
+                <a href="https://doi.org/10.1109/TPAMI.2025.3604039">Journal</a>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
+        </div>
 
-        <article id="log-concave">
-          <div>
-            <h3><a href="https://arxiv.org/abs/2608.30275">An Explicit Family of Log-Concave Counterexamples to the Gaussian Completely Monotone Conjecture</a></h3>
-            <p class="authors"><strong>Jiayang Zou</strong>, Luyao Fan, Jiayang Gao, Jia Wang</p>
-            <div class="resources">
-              <span class="venue">Preprint <time>2026</time></span>
-              <a href="https://arxiv.org/abs/2608.30275">arXiv</a>
-              <a href="https://arxiv.org/pdf/2608.30275">PDF</a>
+        <div class="topic" id="channels">
+          <h3>Channel Capacity and Information Inequalities</h3>
+          <article id="poisson">
+            <span class="venue">Preprint <time>2026</time></span>
+            <div>
+              <h4><a href="https://arxiv.org/abs/2612.15358">Capacity, Optimal Inputs, and Support Transitions for the Peak-Constrained Discrete-Time Poisson Channel</a></h4>
+              <p class="authors">Luyao Fan, <strong>Jiayang Zou</strong>, Jiayang Gao, Jun Chen, Jia Wang</p>
+              <div class="resources">
+                <a href="https://arxiv.org/abs/2612.15358">arXiv</a>
+                <a href="https://arxiv.org/pdf/2612.15358">PDF</a>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <article id="posets">
-          <div>
-            <h3><a href="https://arxiv.org/abs/2608.26981">The Randomized Query Complexity of Finding Minimal Elements in Bounded-Width Posets</a></h3>
-            <p class="authors">Luyao Fan, <strong>Jiayang Zou</strong>, Jiayang Gao, Jia Wang</p>
-            <div class="resources">
-              <span class="venue">Preprint <time>2026</time></span>
-              <a href="https://arxiv.org/abs/2608.26981">arXiv</a>
-              <a href="https://arxiv.org/pdf/2608.26981">PDF</a>
+          <article id="sibson" data-keywords="AWGN">
+            <span class="venue">Preprint <time>2026</time></span>
+            <div>
+              <h4><a href="https://arxiv.org/abs/2612.13487">Universality of Support Transitions and Counting Laws for Sibson Mutual Information over the Peak-Constrained Scalar Gaussian Channel</a></h4>
+              <p class="authors">Luyao Fan, <strong>Jiayang Zou</strong>, Jiayang Gao, Jia Wang</p>
+              <div class="resources">
+                <a href="https://arxiv.org/abs/2612.13487">arXiv</a>
+                <a href="https://arxiv.org/pdf/2612.13487">PDF</a>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <article id="c2fg" data-venue="Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition" data-pages="34398--34407">
-          <div>
-            <h3><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Gao_C2FG_Control_Classifier-Free_Guidance_via_Score_Discrepancy_Analysis_CVPR_2026_paper.html">C²FG: Control Classifier-Free Guidance via Score Discrepancy Analysis</a></h3>
-            <p class="authors">Jiayang Gao<sup title="Equal contribution">*</sup>, Tianyi Zheng<sup title="Equal contribution">*</sup>, <strong>Jiayang Zou</strong>, Fengxiang Yang, Shice Liu, Luyao Fan, Zheyu Zhang, Hao Zhang, Jinwei Chen, Peng-Tao Jiang, Bo Li, Jia Wang</p>
-            <div class="resources">
-              <span class="venue">CVPR <time>2026</time> <em>Highlight</em></span>
-              <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Gao_C2FG_Control_Classifier-Free_Guidance_via_Score_Discrepancy_Analysis_CVPR_2026_paper.html">Proceedings</a>
-              <a href="https://arxiv.org/abs/2603.08155">arXiv</a>
-              <a href="https://arxiv.org/pdf/2603.08155">PDF</a>
+          <article id="gaussian-channel" data-keywords="AWGN" class="selected">
+            <span class="venue">Preprint <time>2026</time></span>
+            <div>
+              <h4><a href="https://arxiv.org/abs/2612.08808">Support Transitions and the High-Amplitude Counting Law for the Peak-Constrained Scalar Gaussian Channel</a></h4>
+              <p class="authors">Luyao Fan, <strong>Jiayang Zou</strong>, Jiayang Gao, Jia Wang</p>
+              <div class="resources">
+                <a href="https://arxiv.org/abs/2612.08808">arXiv</a>
+                <a href="https://arxiv.org/pdf/2612.08808">PDF</a>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <article id="hexagonal" class="selected">
-          <img loading="lazy" width="160" height="100" src="images/research/hexagon.svg" alt="">
-          <div>
-            <h3><a href="https://arxiv.org/abs/2605.18081">A Hexagonal Counterexample to Log-Convexity of Fisher Information Along the Heat Flow</a></h3>
-            <p class="authors"><strong>Jiayang Zou</strong>, Luyao Fan, Jiayang Gao, Jia Wang</p>
-            <div class="resources">
-              <span class="venue">Preprint <time>2026</time></span>
-              <a href="https://arxiv.org/abs/2605.18081">arXiv</a>
-              <a href="https://arxiv.org/pdf/2605.18081">PDF</a>
+          <article id="log-concave">
+            <span class="venue">Preprint <time>2026</time></span>
+            <div>
+              <h4><a href="https://arxiv.org/abs/2608.30275">An Explicit Family of Log-Concave Counterexamples to the Gaussian Completely Monotone Conjecture</a></h4>
+              <p class="authors"><strong>Jiayang Zou</strong>, Luyao Fan, Jiayang Gao, Jia Wang</p>
+              <div class="resources">
+                <a href="https://arxiv.org/abs/2608.30275">arXiv</a>
+                <a href="https://arxiv.org/pdf/2608.30275">PDF</a>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <article id="beta-tuned" data-venue="IEEE Transactions on Pattern Analysis and Machine Intelligence" data-pages="359--373" data-volume="48" data-number="1">
-          <div>
-            <h3><a href="https://doi.org/10.1109/TPAMI.2025.3604039">Bidirectional Beta-Tuned Diffusion Model</a></h3>
-            <p class="authors">Tianyi Zheng, <strong>Jiayang Zou</strong>, Peng-Tao Jiang, Hao Zhang, Jinwei Chen, Jia Wang, Bo Li</p>
-            <div class="resources">
-              <span class="venue">IEEE TPAMI <time>2026</time></span>
-              <a href="https://doi.org/10.1109/TPAMI.2025.3604039">Journal</a>
+          <article id="hexagonal" data-keywords="Cheng Geng conjecture" class="selected">
+            <span class="venue">Preprint <time>2026</time></span>
+            <div>
+              <h4><a href="https://arxiv.org/abs/2605.18081">A Hexagonal Counterexample to Log-Convexity of Fisher Information Along the Heat Flow</a></h4>
+              <p class="authors"><strong>Jiayang Zou</strong>, Luyao Fan, Jiayang Gao, Jia Wang</p>
+              <div class="resources">
+                <a href="https://arxiv.org/abs/2605.18081">arXiv</a>
+                <a href="https://arxiv.org/pdf/2605.18081">PDF</a>
+                <a class="slides" href="work/slides/hexagonal-2026.pdf">Slides</a>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <article id="fokker-planck" class="selected" data-venue="IEEE International Symposium on Information Theory" data-pages="1--6">
-          <img loading="lazy" width="160" height="100" src="images/research/flow.svg" alt="">
-          <div>
-            <h3><a href="https://doi.org/10.1109/ISIT63088.2025.11195302">Convexity of Mutual Information Along the Fokker-Planck Flow</a></h3>
-            <p class="authors"><strong>Jiayang Zou</strong>, Luyao Fan, Jiayang Gao, Jia Wang</p>
-            <div class="resources">
-              <span class="venue">IEEE ISIT <time>2025</time></span>
-              <a href="https://doi.org/10.1109/ISIT63088.2025.11195302">Proceedings</a>
-              <a href="https://arxiv.org/abs/2501.05094">arXiv</a>
-              <a href="https://arxiv.org/pdf/2501.05094">PDF</a>
+          <article id="fokker-planck" class="selected" data-venue="IEEE International Symposium on Information Theory" data-pages="1--6">
+            <span class="venue">IEEE ISIT <time>2025</time></span>
+            <div>
+              <h4><a href="https://doi.org/10.1109/ISIT63088.2025.11195302">Convexity of Mutual Information Along the Fokker-Planck Flow</a></h4>
+              <p class="authors"><strong>Jiayang Zou</strong>, Luyao Fan, Jiayang Gao, Jia Wang</p>
+              <div class="resources">
+                <a href="https://doi.org/10.1109/ISIT63088.2025.11195302">Proceedings</a>
+                <a href="https://arxiv.org/abs/2501.05094">arXiv</a>
+                <a href="https://arxiv.org/pdf/2501.05094">PDF</a>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <article id="jump-diffusion" data-venue="IEEE International Symposium on Information Theory" data-pages="1--6">
-          <div>
-            <h3><a href="https://doi.org/10.1109/ISIT63088.2025.11195365">Differential Properties of Information in Jump-Diffusion Channels</a></h3>
-            <p class="authors">Luyao Fan, <strong>Jiayang Zou</strong>, Jiayang Gao, Jia Wang</p>
-            <div class="resources">
-              <span class="venue">IEEE ISIT <time>2025</time></span>
-              <a href="https://doi.org/10.1109/ISIT63088.2025.11195365">Proceedings</a>
-              <a href="https://arxiv.org/abs/2501.05708">arXiv</a>
-              <a href="https://arxiv.org/pdf/2501.05708">PDF</a>
+          <article id="jump-diffusion" data-venue="IEEE International Symposium on Information Theory" data-pages="1--6">
+            <span class="venue">IEEE ISIT <time>2025</time></span>
+            <div>
+              <h4><a href="https://doi.org/10.1109/ISIT63088.2025.11195365">Differential Properties of Information in Jump-Diffusion Channels</a></h4>
+              <p class="authors">Luyao Fan, <strong>Jiayang Zou</strong>, Jiayang Gao, Jia Wang</p>
+              <div class="resources">
+                <a href="https://doi.org/10.1109/ISIT63088.2025.11195365">Proceedings</a>
+                <a href="https://arxiv.org/abs/2501.05708">arXiv</a>
+                <a href="https://arxiv.org/pdf/2501.05708">PDF</a>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <article id="weak-transport">
-          <div>
-            <h3><a href="https://arxiv.org/abs/2501.09362">A Revisit to Rate-distortion Theory via Optimal Weak Transport</a></h3>
-            <p class="authors"><strong>Jiayang Zou</strong>, Luyao Fan, Jiayang Gao, Jia Wang</p>
-            <div class="resources">
-              <span class="venue">Preprint <time>2025</time></span>
-              <a href="https://arxiv.org/abs/2501.09362">arXiv</a>
-              <a href="https://arxiv.org/pdf/2501.09362">PDF</a>
+          <article id="sdpi" data-keywords="SDPI">
+            <span class="venue">Working paper</span>
+            <div>
+              <h4>On Strong Data Processing Inequalities of Generalized Relative Fisher Information</h4>
             </div>
-          </div>
-        </article>
+          </article>
+        </div>
 
-        <article id="sdpi">
-          <div>
-            <h3>On Strong Data Processing Inequalities of Generalized Relative Fisher Information</h3>
-            <div class="resources"><span class="venue">Working paper</span></div>
-          </div>
-        </article>
+        <div class="other-work" id="other-work">
+          <h3>Other work</h3>
+          <article id="posets">
+            <span class="venue">Preprint <time>2026</time></span>
+            <div>
+              <h4><a href="https://arxiv.org/abs/2608.26981">The Randomized Query Complexity of Finding Minimal Elements in Bounded-Width Posets</a></h4>
+              <p class="authors">Luyao Fan, <strong>Jiayang Zou</strong>, Jiayang Gao, Jia Wang</p>
+              <div class="resources">
+                <a href="https://arxiv.org/abs/2608.26981">arXiv</a>
+                <a href="https://arxiv.org/pdf/2608.26981">PDF</a>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
       <p class="note"><sup>*</sup> Equal contribution</p>
       <button type="button" class="link more" hidden>View all papers <svg class="icon" aria-hidden="true"><use href="#down"/></svg></button>

@@ -57,6 +57,7 @@ window.addEventListener('resize', markLocation);
 
 const list = document.querySelector('#papers');
 const papers = [...list.querySelectorAll('article')];
+const groups = [...list.children];
 const views = document.querySelectorAll('[data-view]');
 const more = document.querySelector('.more');
 const search = document.querySelector('#search-toggle');
@@ -66,7 +67,10 @@ const noResults = document.querySelector('#no-results');
 const note = document.querySelector('#publications .note');
 const normalize = text => text.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
   .replace(/[^a-z0-9]+/g, ' ').trim();
-const terms = papers.map(paper => normalize(paper.textContent + ' ' + (paper.dataset.venue || '')));
+const terms = papers.map(paper => normalize([
+  paper.parentElement.querySelector('h3').textContent, paper.textContent,
+  paper.dataset.venue, paper.dataset.keywords
+].join(' ')));
 document.querySelector('.tools').hidden = false;
 
 function showPapers(selected, searching = false) {
@@ -81,7 +85,7 @@ function showPapers(selected, searching = false) {
       if (paper.querySelector('sup')) hasEqualAuthors = true;
     }
   });
-  list.classList.toggle('illustrated', selected);
+  groups.forEach(group => { group.hidden = !group.querySelector('article:not([hidden])'); });
   views.forEach(button => button.setAttribute('aria-pressed', String((button.dataset.view === 'selected') === selected)));
   more.hidden = !selected;
   note.hidden = !hasEqualAuthors;
@@ -115,29 +119,33 @@ noResults.querySelector('button').addEventListener('click', () => {
   showPapers(false, true);
   query.focus();
 });
-function linkedPaper() {
+// A link to a topic or paper should work even if a filter hid its destination.
+function revealTarget() {
   const target = document.getElementById(location.hash.slice(1));
-  return papers.includes(target) && target;
+  if (!groups.includes(target) && !papers.includes(target)) return;
+  showPapers(false);
+  target.scrollIntoView();
 }
-showPapers(!linkedPaper());
+// Following the same topic link twice doesn't trigger a second hashchange.
+document.querySelector('.intro').addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (link && link.hash === location.hash) revealTarget();
+});
+showPapers(false);
 window.addEventListener('hashchange', () => {
+  revealTarget();
   markLocation();
-  const target = linkedPaper();
-  if (target) {
-    showPapers(false);
-    target.scrollIntoView();
-  }
 });
 markLocation();
 
 // The visible entry is the source of each citation, including the author order.
 function citationFor(paper) {
   const {venue, pages, volume, number} = paper.dataset;
-  const url = paper.querySelector('h3 a').href;
+  const url = paper.querySelector('h4 a').href;
   const arxiv = paper.querySelector('.resources a[href^="https://arxiv.org/abs/"]');
   const year = paper.querySelector('time').textContent;
   const names = paper.querySelector('.authors').textContent.replaceAll('*', '').split(', ');
-  const title = paper.querySelector('h3').textContent.replace('²', '$^2$');
+  const title = paper.querySelector('h4').textContent.replace('²', '$^2$');
   const type = volume ? 'article' : venue ? 'inproceedings' : 'misc';
   const key = names[0].split(' ').pop().toLowerCase() + year + paper.id.replaceAll('-', '');
   const fields = {title: '{' + title + '}', author: names.join(' and '), year};
