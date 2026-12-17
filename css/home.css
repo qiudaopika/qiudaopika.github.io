@@ -98,9 +98,46 @@ h1 span { font: 400 .53em/1.1 'Kaiti SC', STKaiti, KaiTi, 'Noto Serif SC', serif
 .intro p + p { margin-top: 12px; }
 .intro strong { color: var(--green); }
 .intro a[href^="#"] { font-weight: 585; }
-.contact { flex-wrap: wrap; column-gap: 17px; row-gap: 4px; padding-top: 15px; font-size: 16px; }
-.contact a { gap: 6px; min-height: 32px; font-weight: 560; }
-.contact .icon { width: 18px; height: 18px; }
+
+/* The colored disk expands behind the glyph without moving neighboring links. */
+.contact { gap: 14px; padding-top: 21px; font-size: 17px; }
+.contact a { --brand: var(--link); position: relative; text-decoration: none; font-weight: 560; }
+.contact .email { gap: 10px; margin-right: 18px; }
+.email::after { content: ""; position: absolute; right: -17px; height: 25px; border-right: 1px solid var(--line); }
+.contact .scholar { --brand: #266aca; }
+.contact .github { --brand: #202c3a; }
+.contact .orcid { --brand: #648620; }
+.contact .cv { --brand: var(--green); }
+[data-theme="dark"] .scholar { --brand: #88baff; }
+[data-theme="dark"] .github { --brand: #e7eef7; }
+[data-theme="dark"] .orcid { --brand: #b3d95b; }
+.bubble {
+  display: grid; place-items: center; position: relative; isolation: isolate;
+  width: 46px; height: 46px; border-radius: 50%; color: var(--brand);
+  font: 680 18px/1 var(--serif); letter-spacing: -.05em;
+  background: color-mix(in srgb, var(--brand) 7%, var(--paper));
+  transition: transform .24s ease, color .16s ease;
+}
+.bubble::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: var(--brand);
+  border-radius: inherit; transform: scale(0); transition: transform .28s cubic-bezier(.2,.8,.3,1.28);
+}
+.bubble .icon { width: 24px; height: 24px; }
+.contact .label {
+  position: absolute; top: calc(100% + 3px); left: 50%; transform: translate(-50%, -4px);
+  font-size: 14px; line-height: 1.4; white-space: nowrap; color: var(--ink);
+  opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease;
+}
+.contact a:is(:hover, :focus-visible, :active) .bubble { transform: translateY(-3px); color: var(--paper); }
+.contact a:is(:hover, :focus-visible, :active) .bubble::before { transform: scale(1); }
+.contact a:is(:hover, :focus-visible, :active) .label { opacity: 1; transform: translate(-50%, 0); }
+.contact a:not(.email):focus-visible { outline: none; }
+.contact a:not(.email):focus-visible .bubble { outline: 2px solid var(--brand); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .bubble, .bubble::before, .contact .label { transition: none; }
+  .contact a:is(:hover, :focus-visible, :active) .bubble { transform: none; }
+}
+
 section + section { padding: 34px 0 38px; border-top: 1px solid var(--line); }
 .news-list { list-style: none; padding: 0; display: grid; gap: 11px; margin-top: 20px; }
 .news-list li { display: grid; grid-template-columns: 104px 1fr; align-items: baseline; }
@@ -197,9 +234,7 @@ footer a { white-space: nowrap; }
   h2 { font-size: 27px; }
   .intro { margin-top: 14px; padding: 0; }
   .intro p + p { margin-top: 10px; }
-  .contact { gap: 3px 16px; padding-top: 13px; }
-  .contact a { min-height: 36px; }
-  .contact a:first-child { width: 100%; }
+  .contact { padding-top: 16px; gap: 10px; font-size: 16px; }
   section + section { padding: 26px 0 29px; }
   .news-list { margin-top: 16px; gap: 14px; }
   .news-list li { grid-template-columns: 79px 1fr; line-height: 1.42; }
@@ -220,18 +255,24 @@ footer a { white-space: nowrap; }
   dt:not(:first-child) { margin-top: 13px; }
   footer { font-size: 14px; }
 }
+@media (max-width: 540px), (hover: none), print {
+  .contact { display: grid; grid-template-columns: repeat(4, auto); width: 100%; max-width: 360px; gap: 12px 5px; }
+  .contact .email { grid-column: 1 / -1; margin-right: 0; }
+  .email::after { display: none; }
+  .contact a:not(.email) { flex-direction: column; gap: 4px; }
+  .contact .label, .contact a:is(:hover, :focus-visible, :active) .label {
+    position: static; transform: none; opacity: 1; font-size: 14px;
+  }
+}
 @media (max-width: 490px) {
   .tools { width: 100%; justify-content: space-between; }
-  .contact { font-size: 15px; gap: 0 13px; }
-  .contact a { gap: 4px; }
-  .contact .icon { width: 16px; }
   .news-list li { display: block; }
   .news-list time { display: block; margin-bottom: 3px; }
   dialog { padding: 16px; }
 }
 @media (max-width: 380px) {
   .wrap { width: calc(100% - 32px); }
-  .contact a:not(:first-child) .icon { display: none; }
+  .contact .label { font-size: 13px; }
 }
 @media print {
   :root[data-theme], :root { color-scheme: light; --ink: #111; --paper: white; --quiet: #333; --text: #111; --link: #164577; --green: #175247; --accent: #713322; --tint: white; }
