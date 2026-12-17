@@ -138,6 +138,41 @@ window.addEventListener('hashchange', () => {
 });
 markLocation();
 
+// Keep the contact address out of the static page and off the DOM as a mailto link.
+// This is an obstacle to bulk harvesting, not a secret on a public static site.
+const emailDialog = document.querySelector('#email-dialog');
+const emailButton = document.querySelector('.contact .email');
+const emailDisplay = document.querySelector('#email-display');
+const emailStatus = emailDialog.querySelector('[role="status"]');
+function addressForAction() {
+  const codes = [65, 75, 88, 46, 32, 52, 58, 41, 35, 25, 5, 25, 17, 224, 226, 230, 255, 140, 204, 212, 194];
+  return String.fromCharCode(...codes.map((code, i) => code ^ (43 + 7 * i)));
+}
+if (emailDialog.showModal) {
+  emailButton.hidden = false;
+  emailButton.addEventListener('click', event => {
+    if (!event.isTrusted) return;
+    emailDisplay.textContent = addressForAction().replace('@', ' [at] ').replaceAll('.', ' [dot] ');
+    emailDialog.showModal();
+  });
+  document.querySelector('#copy-email').addEventListener('click', async event => {
+    if (!event.isTrusted) return;
+    try {
+      await navigator.clipboard.writeText(addressForAction());
+      emailStatus.textContent = 'Address copied.';
+    } catch {
+      emailStatus.textContent = 'Replace [at] with @ and [dot] with a period.';
+    }
+  });
+  document.querySelector('#write-email').addEventListener('click', event => {
+    if (event.isTrusted) window.location.href = 'mailto:' + addressForAction();
+  });
+  emailDialog.addEventListener('close', () => {
+    emailDisplay.textContent = '';
+    emailStatus.textContent = '';
+  });
+}
+
 // The visible entry is the source of each citation, including the author order.
 function citationFor(paper) {
   const {venue, pages, volume, number} = paper.dataset;
@@ -176,11 +211,13 @@ if (dialog.showModal) {
     paper.querySelector('.resources').append(cite);
   });
 }
-dialog.querySelector('.icon-button').addEventListener('click', () => dialog.close());
-dialog.addEventListener('click', event => {
-  if (event.target !== dialog) return;
-  const {left, right, top, bottom} = dialog.getBoundingClientRect();
-  if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) dialog.close();
+document.querySelectorAll('dialog').forEach(modal => {
+  modal.querySelector('.icon-button').addEventListener('click', () => modal.close());
+  modal.addEventListener('click', event => {
+    if (event.target !== modal) return;
+    const {left, right, top, bottom} = modal.getBoundingClientRect();
+    if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) modal.close();
+  });
 });
 document.querySelector('#copy').addEventListener('click', async () => {
   try {

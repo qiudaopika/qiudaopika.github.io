@@ -20,8 +20,8 @@
       if (localStorage.getItem('site-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
-  <link rel="stylesheet" href="css/home.css">
-  <script defer src="home.js"></script>
+  <link rel="stylesheet" href="css/home.css?v=2">
+  <script defer src="home.js?v=2"></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org", "@type": "Person",
@@ -90,11 +90,12 @@
         <p>My research connects <strong>information theory</strong> and <strong>optimal transport</strong>. In <a href="#rate-distortion">rate&#8209;distortion theory</a>, I study when optimal reconstruction distributions exist on noncompact alphabets. My recent work explores Gaussian extremality in information-constrained optimal transport and the role of common randomness in rate-distortion-perception theory.</p>
         <p>My work on <a href="#channels">channel capacity</a> examines when the optimal input distribution gains a new support point as the peak constraint increases. I also study entropy and Fisher information along the heat flow. In <a href="#generative-models">diffusion models</a>, I use information theory to determine when to apply classifier-free guidance.</p>
       </div>
-      <div class="contact" role="group" aria-label="Contact and profiles">
-        <a class="email" href="mailto:jyangzou@stanford.edu">
+      <div id="contact" class="contact" role="group" aria-label="Contact and profiles">
+        <button class="email" type="button" aria-haspopup="dialog" aria-controls="email-dialog" hidden>
           <span class="bubble" aria-hidden="true"><svg class="icon"><use href="#mail"/></svg></span>
-          jyangzou@stanford.edu
-        </a>
+          Show email
+        </button>
+        <noscript>Enable JavaScript to view my email.</noscript>
         <a class="scholar" href="https://scholar.google.com/citations?user=yeuXC7MAAAAJ&amp;hl=en">
           <span class="bubble" aria-hidden="true"><svg class="icon"><use href="#scholar"/></svg></span>
           <span class="label">Google Scholar</span>
@@ -107,7 +108,7 @@
           <span class="bubble" aria-hidden="true"><svg class="icon"><use href="#orcid"/></svg></span>
           <span class="label">ORCID</span>
         </a>
-        <a class="cv" href="work/Jiayang_Zou_CV.pdf">
+        <a class="cv" href="work/Jiayang_Zou_CV.pdf?v=2">
           <span class="bubble" aria-hidden="true">CV</span>
           <span class="label">CV (PDF)</span>
         </a>
@@ -426,6 +427,18 @@
     <span>Jiayang Zou · Updated December 2026</span>
     <a href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
   </footer>
+  <dialog id="email-dialog" aria-labelledby="email-title" aria-describedby="email-display">
+    <div class="section-head">
+      <h2 id="email-title">Email Jiayang Zou</h2>
+      <button class="icon-button" type="button" aria-label="Close email"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <p id="email-display"></p>
+    <div class="email-actions">
+      <button class="link" type="button" id="copy-email">Copy address</button>
+      <button class="link" type="button" id="write-email">Write email <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+    <p role="status"></p>
+  </dialog>
   <dialog aria-labelledby="cite-title" id="citation">
     <div class="section-head">
       <h2 id="cite-title">BibTeX</h2>
