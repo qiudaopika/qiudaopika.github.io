@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" width="160" height="100">
+<defs>
+    <radialGradient id="globe" cx=".31" cy=".22" r=".82">
+      <stop stop-color="#fff"/>
+      <stop offset=".45" stop-color="#ccedfa"/>
+      <stop offset=".83" stop-color="#76c4e7"/>
+      <stop offset="1" stop-color="#4187bc"/>
+    </radialGradient>
+    <linearGradient id="orbit" x2="1" y2="1">
+      <stop stop-color="#ee6542"/>
+      <stop offset="1" stop-color="#ffb135"/>
+    </linearGradient>
+    <circle id="point" r="3.35" fill="#ed6033" stroke="#fff" stroke-width="1.15"/>
+  </defs>
+  <rect width="160" height="100" fill="#f2f8fd"/>
+  <g transform="translate(80 50) rotate(-18)" fill="none">
+    <ellipse rx="72" ry="23" stroke="#84b4d9" stroke-width=".75" stroke-dasharray="2.2 3"/>
+    <circle r="39" fill="url(#globe)" stroke="#266ba0"/>
+    <g stroke="#2266a2" stroke-width=".73">
+      <g opacity=".38">
+        <ellipse rx="19.5" ry="7.22" cy="-31.38"/>
+        <ellipse rx="33.77" ry="12.5" cy="-18.12"/>
+        <ellipse rx="39" ry="14.43"/>
+        <ellipse rx="33.77" ry="12.5" cy="18.12"/>
+        <ellipse rx="19.5" ry="7.22" cy="31.38"/>
+      </g>
+      <g opacity=".66">
+        <path d="M0 -36.23 V36.23 M0 -36.23 A39 19.5 -76.5 0 0 0 36.23 M0 -36.23 A39 19.5 76.5 0 1 0 36.23"/>
+        <path d="M0 -36.23 Q-38 -24 -32.7 7.87 Q-28 36.23 0 36.23 Q28 36.23 32.7 7.87 Q38 -24 0 -36.23"/>
+        <path d="M-19.5 -31.38 a19.5 7.22 0 0 0 39 0 M-33.77 -18.12 a33.77 12.5 0 0 0 67.54 0 M-39 0 a39 14.43 0 0 0 78 0 M-33.77 18.12 a33.77 12.5 0 0 0 67.54 0 M-19.5 31.38 a19.5 7.22 0 0 0 39 0"/>
+      </g>
+    </g>
+    <g transform="rotate(-16)">
+      <path d="M-33.77 7.22 A39 14.43 0 0 0 30.73 8.88" stroke="#fff" stroke-width="4"/>
+      <path d="M-33.77 7.22 A39 14.43 0 0 0 30.73 8.88" stroke="url(#orbit)" stroke-width="2.45"/>
+      <use href="#point" x="-33.77" y="7.22"/>
+      <use href="#point" x="30.73" y="8.88"/>
+    </g>
+    <g fill="#2d85bc">
+      <circle cx="-62" cy="-11.7" r="2.3"/>
+      <circle cx="66" cy="9.19" r="2.3"/>
+    </g>
+  </g>
+</svg>

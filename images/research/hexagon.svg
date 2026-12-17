@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" width="160" height="100">
+<defs>
+    <radialGradient id="peak">
+      <stop stop-color="#1561a9"/>
+      <stop offset=".35" stop-color="#489fce"/>
+      <stop offset=".73" stop-color="#95dbeb"/>
+      <stop offset="1" stop-color="#eaf7fb" stop-opacity=".05"/>
+    </radialGradient>
+    <radialGradient id="center">
+      <stop stop-color="#d64524"/>
+      <stop offset=".32" stop-color="#ff8438"/>
+      <stop offset=".68" stop-color="#ffc977"/>
+      <stop offset="1" stop-color="#ffe8be" stop-opacity="0"/>
+    </radialGradient>
+    <g id="contours" fill="none">
+      <circle r="14.6" stroke-width=".55" opacity=".54"/>
+      <circle r="10.3" stroke-width=".85" opacity=".7"/>
+      <circle r="6.3" stroke-width=".9"/>
+      <circle r="2.2" fill="#fff" stroke="none"/>
+    </g>
+    <g id="cell">
+      <circle r="18.8" fill="url(#peak)"/>
+      <use href="#contours" stroke="#216eb5"/>
+    </g>
+  </defs>
+  <rect width="160" height="100" fill="#f0f9fd"/>
+  <g transform="translate(80 50)">
+    <g opacity=".18">
+      <use href="#cell" x="-66"/>
+      <use href="#cell" x="66"/>
+      <use href="#cell" x="-49.5" y="-28.58"/>
+      <use href="#cell" x="49.5" y="-28.58"/>
+      <use href="#cell" x="-49.5" y="28.58"/>
+      <use href="#cell" x="49.5" y="28.58"/>
+    </g>
+    <path d="M-33 0 L-16.5 -28.58 H16.5 L33 0 16.5 28.58 H-16.5Z M-33 0 H33 M-16.5 28.58 L16.5 -28.58 M-16.5 -28.58 L16.5 28.58" fill="none" stroke="#3b759f" stroke-dasharray="2 2"/>
+    <use href="#cell" x="-33"/>
+    <use href="#cell" x="33"/>
+    <use href="#cell" x="-16.5" y="-28.58"/>
+    <use href="#cell" x="16.5" y="-28.58"/>
+    <use href="#cell" x="-16.5" y="28.58"/>
+    <use href="#cell" x="16.5" y="28.58"/>
+    <circle r="19" fill="url(#center)"/>
+    <use href="#contours" stroke="#d85928"/>
+  </g>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" width="160" height="100">
+<defs>
+    <linearGradient id="mass" x2="0" y2="1">
+      <stop stop-color="#56a5da"/>
+      <stop offset="1" stop-color="#d3eafa"/>
+    </linearGradient>
+    <linearGradient id="image" x2="0" y2="1">
+      <stop stop-color="#b0e9e2"/>
+      <stop offset="1" stop-color="#3ab2b0"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x2="1" y2=".4">
+      <stop stop-color="#2373b5"/>
+      <stop offset="1" stop-color="#169b9d"/>
+    </linearGradient>
+  </defs>
+  <rect width="160" height="100" fill="#f3f9fc"/>
+  <path d="M9 35 C34 35 33 8 54 8 S74 35 99 35" fill="url(#mass)" stroke="#2369a2" stroke-width="1.6"/>
+  <path d="M53 65 C80 65 86 92 108 92 S133 65 152 65" fill="url(#image)" stroke="#168488" stroke-width="1.6"/>
+  <path d="M10 35 H150 M10 65 H150" stroke="#9cb6c8" stroke-width=".75"/>
+  <path d="M25 35 C30 55 66 45 70 65 H139 C134 45 88 55 83 35Z" fill="#cce9f4" opacity=".56"/>
+  <g stroke="url(#ribbon)" stroke-width="1" fill="none" opacity=".85">
+    <path d="M25 35 C30 55 66 45 70 65 M32 35 C37 55 75 45 80 65 M37 35 C42 55 81 45 86 65 M41 35 C46 55 86 45 91 65 M45 35 C50 55 91 45 96 65 M49 35 C54 55 96 45 101 65"/>
+    <path d="M59 35 C64 55 109 45 114 65 M63 35 C68 55 113 45 118 65 M67 35 C72 55 117 45 122 65 M71 35 C76 55 121 45 126 65 M76 35 C81 55 126 45 131 65 M83 35 C88 55 134 45 139 65"/>
+  </g>
+  <path d="M54 35 C59 55 103 45 108 65" fill="none" stroke="#fa8143" stroke-width="2"/>
+  <g fill="#ed6736" stroke="#fff" stroke-width=".9">
+    <circle cx="54" cy="35" r="3"/>
+    <circle cx="108" cy="65" r="3"/>
+  </g>
+</svg>
